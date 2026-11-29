@@ -11,4 +11,6 @@ import com.example.demo.entity.Category;
 public interface CategoryRepository extends JpaRepository<Category, Integer> {
 
     Page<Category> findByNameContaining(String keyword, Pageable pageable);
+
+    Page<Category> findByNameContainingIgnoreCase(String keyword, Pageable pageable);
 }

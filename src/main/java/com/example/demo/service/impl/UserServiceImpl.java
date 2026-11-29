@@ -2,9 +2,12 @@ package com.example.demo.service.impl;
 
 import java.sql.Date;
 import java.time.LocalDateTime;
+import java.util.Optional;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.entity.User;
@@ -174,6 +177,43 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public Optional<User> findById(Integer id) {
+        return id == null ? Optional.empty() : userRepository.findById(id);
+    }
+
+    @Override
+    public Page<User> findAll(Pageable pageable) {
+        return userRepository.findAll(pageable);
+    }
+
+    @Override
+    public Page<User> search(String keyword, Pageable pageable) {
+        if (keyword == null || keyword.isBlank()) {
+            return userRepository.findAll(pageable);
+        }
+        return userRepository.searchByKeyword(keyword.trim(), pageable);
+    }
+
+    @Override
+    public User save(User user) {
+        if (user.getPassWord() != null && !user.getPassWord().isEmpty()
+                && !PasswordUtil.isHashed(user.getPassWord())) {
+            user.setPassWord(PasswordUtil.hashPassword(user.getPassWord()));
+        }
+        if (user.getCreatedDate() == null) {
+            user.setCreatedDate(new Date(System.currentTimeMillis()));
+        }
+        return userRepository.save(user);
+    }
+
+    @Override
+    public void deleteById(Integer id) {
+        if (id != null) {
+            userRepository.deleteById(id);
+        }
+    }
+
+    @Override
     public boolean checkExistEmail(String email) {
         return email != null && !email.isBlank() && userRepository.existsByEmail(email.trim());
     }
@@ -186,6 +226,24 @@ public class UserServiceImpl implements UserService {
     @Override
     public boolean checkExistPhone(String phone) {
         return phone != null && !phone.isBlank() && userRepository.existsByPhone(phone.trim());
+    }
+
+    @Override
+    public boolean checkExistUsernameExceptUser(String username, Integer id) {
+        return username != null && !username.isBlank() && id != null
+                && userRepository.existsByUserNameAndIdNot(username.trim(), id);
+    }
+
+    @Override
+    public boolean checkExistEmailExceptUser(String email, Integer id) {
+        return email != null && !email.isBlank() && id != null
+                && userRepository.existsByEmailAndIdNot(email.trim(), id);
+    }
+
+    @Override
+    public boolean checkExistPhoneExceptUser(String phone, Integer id) {
+        return phone != null && !phone.isBlank() && id != null
+                && userRepository.existsByPhoneAndIdNot(phone.trim(), id);
     }
 
     @Override

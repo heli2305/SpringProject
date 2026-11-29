@@ -17,10 +17,9 @@
     </a>
   </div>
 
-  <!-- Hiển thị thông báo -->
   <c:if test="${not empty message}">
-    <div class="alert alert-info alert-dismissible fade show" role="alert">
-      <i><c:out value="${message}"/></i>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <c:out value="${message}"/>
       <button type="button" class="close" data-dismiss="alert" aria-label="Close">
         <span aria-hidden="true">&times;</span>
       </button>
@@ -29,15 +28,14 @@
 
   <div class="card shadow mb-4">
     <div class="card-header py-3 d-flex flex-wrap justify-content-between align-items-center">
-      <!-- Form tìm kiếm -->
       <form class="form-inline my-1" action="<c:url value='/admin/categories/searchpaginated'/>" method="get">
         <input type="hidden" name="size" value="${categoryPage.size}"/>
         <div class="input-group">
           <input type="text" class="form-control form-control-sm" name="name" id="name"
-                 value="<c:out value='${name}'/>" placeholder="Nhập từ khóa để tìm"/>
+                 value="<c:out value='${name}'/>" placeholder="Nhập từ khóa để tìm..." style="min-width: 220px;"/>
           <div class="input-group-append">
             <button class="btn btn-primary btn-sm" type="submit">
-              <i class="fas fa-search fa-sm"></i> Tìm kiếm
+              <i class="fas fa-search fa-sm mr-1"></i>Tìm kiếm
             </button>
           </div>
         </div>
@@ -47,7 +45,6 @@
         </c:if>
       </form>
 
-      <!-- Chọn Page size -->
       <form class="form-inline my-1" action="<c:url value='/admin/categories/searchpaginated'/>" method="get">
         <c:if test="${not empty name}">
           <input type="hidden" name="name" value="<c:out value='${name}'/>"/>
@@ -70,55 +67,63 @@
 
       <c:if test="${categoryPage.hasContent()}">
         <div class="table-responsive">
-          <table class="table table-bordered table-hover align-middle">
+          <table class="table table-bordered table-hover mb-0">
             <thead class="thead-light">
               <tr>
-                <th style="width: 70px;">STT</th>
-                <th style="width: 180px;">Hình ảnh</th>
+                <th class="text-center" style="width: 65px;">STT</th>
+                <th class="text-center" style="width: 140px;">Hình ảnh</th>
                 <th>Tên danh mục</th>
-                <th style="width: 130px;">Trạng thái</th>
-                <th style="width: 160px;">Thao tác</th>
+                <th class="text-center" style="width: 130px;">Trạng thái</th>
+                <th class="text-center" style="width: 145px;">Thao tác</th>
               </tr>
             </thead>
             <tbody>
+              <c:set var="fallbackCateImg" value="https://placehold.co/110x60/eaecf4/858796?text=No+Image"/>
               <c:forEach items="${categoryPage.content}" var="cate" varStatus="STT">
                 <tr>
-                  <td>${categoryPage.number * categoryPage.size + STT.index + 1}</td>
-                  <td>
+                  <td class="text-center">${categoryPage.number * categoryPage.size + STT.index + 1}</td>
+                  <td class="text-center">
                     <c:choose>
                       <c:when test="${not empty cate.images and (fn:startsWith(cate.images, 'https://') or fn:startsWith(cate.images, 'http://'))}">
                         <img src="${cate.images}" alt="<c:out value='${cate.name}'/>"
-                             style="height: 60px; width: 110px; object-fit: cover; border-radius: 4px;"/>
+                             onerror="this.onerror=null;this.src='${fallbackCateImg}';"
+                             style="height: 54px; width: 100px; object-fit: cover; border-radius: 4px;"/>
                       </c:when>
                       <c:when test="${not empty cate.images}">
                         <c:url value="/image" var="imgUrl">
                           <c:param name="fname" value="${cate.images}"/>
                         </c:url>
                         <img src="${imgUrl}" alt="<c:out value='${cate.name}'/>"
-                             style="height: 60px; width: 110px; object-fit: cover; border-radius: 4px;"/>
+                             onerror="this.onerror=null;this.src='${fallbackCateImg}';"
+                             style="height: 54px; width: 100px; object-fit: cover; border-radius: 4px;"/>
                       </c:when>
                       <c:otherwise>
                         <span class="text-muted small">Không có ảnh</span>
                       </c:otherwise>
                     </c:choose>
                   </td>
-                  <td class="font-weight-bold"><c:out value="${cate.name}"/></td>
-                  <td>
+                  <td class="font-weight-bold text-gray-800"><c:out value="${cate.name}"/></td>
+                  <td class="text-center">
                     <c:choose>
                       <c:when test="${cate.status == 1}">
-                        <span class="badge badge-success">Hoạt động</span>
+                        <span class="badge badge-pill badge-success px-2 py-1">Hoạt động</span>
                       </c:when>
                       <c:otherwise>
-                        <span class="badge badge-secondary">Khóa</span>
+                        <span class="badge badge-pill badge-secondary px-2 py-1">Khóa</span>
                       </c:otherwise>
                     </c:choose>
                   </td>
-                  <td>
-                    <a class="btn btn-sm btn-outline-primary"
-                       href="<c:url value='/admin/categories/edit/${cate.id}'/>">Sửa</a>
-                    <a class="btn btn-sm btn-outline-danger"
-                       href="<c:url value='/admin/categories/delete/${cate.id}'/>"
-                       onclick="return confirm('Bạn có chắc muốn xóa danh mục này?');">Xóa</a>
+                  <td class="text-center">
+                    <a class="btn btn-sm btn-outline-primary" title="Sửa"
+                       href="<c:url value='/admin/categories/edit/${cate.id}'/>">
+                      <i class="fas fa-edit"></i> Sửa
+                    </a>
+                    <c:url value="/admin/categories/delete/${cate.id}" var="deleteCateUrl"/>
+                    <button type="button" class="btn btn-sm btn-outline-danger btn-confirm-delete"
+                            data-delete-url="${deleteCateUrl}"
+                            data-item-name="<c:out value='${cate.name}'/>">
+                      <i class="fas fa-trash-alt"></i> Xóa
+                    </button>
                   </td>
                 </tr>
               </c:forEach>
@@ -126,7 +131,6 @@
           </table>
         </div>
 
-        <!-- Phân trang -->
         <div class="d-flex flex-wrap justify-content-between align-items-center mt-3">
           <div class="small text-muted">
             Hiển thị trang <strong>${categoryPage.number + 1}</strong> / <strong>${categoryPage.totalPages}</strong>

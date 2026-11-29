@@ -4,49 +4,56 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>Kích hoạt tài khoản</title>
-  <style>
-    .box { width: 400px; margin: 64px auto; background: #fff; padding: 28px;
-           border: 1px solid #ddd; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-    .box h2 { text-align: center; color: #333; font-weight: 600; margin-bottom: 10px; }
-    .hint { font-size: 13px; color: #666; text-align: center; margin-bottom: 14px; }
-    .box input[type=text], .box input[type=email] {
-      width: 100%; padding: 10px; margin: 7px 0; box-sizing: border-box;
-      border: 1px solid #ccc; border-radius: 4px;
-    }
-    .box button { width: 100%; padding: 10px; background: #4e73df; color: #fff;
-                  border: 0; border-radius: 4px; cursor: pointer; margin-top: 8px; font-weight: 600; }
-    .box button.btn-secondary-otp { background: #6c757d; }
-    .msg-alert { color: #a94442; background: #f2dede; padding: 10px; border-radius: 4px; margin-bottom: 10px; font-size: 14px; }
-    .msg-success { color: #3c763d; background: #dff0d8; padding: 10px; border-radius: 4px; margin-bottom: 10px; font-size: 14px; }
-  </style>
+  <title>Kích hoạt tài khoản - SpringProject</title>
 </head>
 <body>
-  <div class="box">
-    <h2>Kích Hoạt Tài Khoản</h2>
-    <p class="hint">Nhập mã OTP gồm 6 chữ số đã được gửi tới email của bạn (hiệu lực 5 phút).</p>
+  <div class="card shadow-lg auth-card">
+    <div class="card-body p-4 p-sm-5">
+      <div class="text-center mb-4">
+        <div class="text-primary mb-2">
+          <i class="fas fa-shield-alt fa-2x"></i>
+        </div>
+        <h4 class="font-weight-bold text-gray-900 mb-1">Kích Hoạt Tài Khoản</h4>
+        <p class="small text-muted mb-0">Nhập mã OTP 6 chữ số đã gửi tới email (hiệu lực 5 phút)</p>
+      </div>
 
-    <c:if test="${not empty alert}">
-      <div class="msg-alert"><c:out value="${alert}"/></div>
-    </c:if>
-    <c:if test="${not empty success}">
-      <div class="msg-success"><c:out value="${success}"/></div>
-    </c:if>
+      <c:if test="${not empty alert}">
+        <div class="alert alert-danger small py-2"><c:out value="${alert}"/></div>
+      </c:if>
+      <c:if test="${not empty success}">
+        <div class="alert alert-success small py-2"><c:out value="${success}"/></div>
+      </c:if>
 
-    <form action="${pageContext.request.contextPath}/verify-otp" method="post">
-      <input type="email" name="email" placeholder="Email đăng ký" value="<c:out value='${email}'/>" required>
-      <input type="text" name="otp" placeholder="Mã OTP (6 chữ số)" maxlength="6" autocomplete="one-time-code" required>
-      <button type="submit">Xác thực tài khoản</button>
-    </form>
+      <form action="${pageContext.request.contextPath}/verify-otp" method="post">
+        <div class="form-group">
+          <label class="small font-weight-bold text-gray-700" for="otpEmail">Email đăng ký</label>
+          <input type="email" class="form-control" id="otpEmail" name="email"
+                 placeholder="Email đã đăng ký" value="<c:out value='${email}'/>" required>
+        </div>
 
-    <form action="${pageContext.request.contextPath}/resend-otp" method="post">
-      <input type="hidden" name="email" value="<c:out value='${email}'/>">
-      <button type="submit" class="btn-secondary-otp">Gửi lại mã OTP</button>
-    </form>
+        <div class="form-group">
+          <label class="small font-weight-bold text-gray-700" for="otpCode">Mã OTP</label>
+          <input type="text" class="form-control otp-input" id="otpCode" name="otp"
+                 placeholder="------" maxlength="6" autocomplete="one-time-code" required autofocus>
+        </div>
 
-    <p style="text-align: center; font-size: 14px; margin-top: 16px;">
-      <a href="${pageContext.request.contextPath}/login">Quay lại đăng nhập</a>
-    </p>
+        <button type="submit" class="btn btn-primary btn-block font-weight-bold">
+          <i class="fas fa-check mr-1"></i> Xác thực tài khoản
+        </button>
+      </form>
+
+      <form action="${pageContext.request.contextPath}/resend-otp" method="post" class="mt-2">
+        <input type="hidden" name="email" value="<c:out value='${email}'/>">
+        <button type="submit" class="btn btn-outline-secondary btn-block btn-sm">
+          <i class="fas fa-redo mr-1"></i> Gửi lại mã OTP
+        </button>
+      </form>
+
+      <hr class="my-4">
+      <div class="text-center small">
+        <a href="${pageContext.request.contextPath}/login">&larr; Quay lại đăng nhập</a>
+      </div>
+    </div>
   </div>
 </body>
 </html>

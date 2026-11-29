@@ -4,55 +4,80 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>Đăng nhập</title>
-  <style>
-    .box { width: 380px; margin: 72px auto; background: #fff; padding: 28px;
-           border: 1px solid #ddd; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-    .box h2 { text-align: center; color: #333; font-weight: 600; }
-    .box input[type=text], .box input[type=password] {
-      width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box;
-      border: 1px solid #ccc; border-radius: 4px;
-    }
-    .box button { width: 100%; padding: 10px; background: #4e73df; color: #fff;
-                  border: 0; border-radius: 4px; cursor: pointer; font-weight: 600; }
-    .box button:hover { background: #2e59d9; }
-    .msg-alert { color: #a94442; background: #f2dede; padding: 10px; border-radius: 4px; margin-bottom: 10px; font-size: 14px; }
-    .msg-success { color: #3c763d; background: #dff0d8; padding: 10px; border-radius: 4px; margin-bottom: 10px; font-size: 14px; }
-    .remember { font-size: 14px; color: #666; margin: 6px 0 12px; display: flex; justify-content: space-between; align-items: center; }
-  </style>
+  <title>Đăng nhập - SpringProject</title>
 </head>
 <body>
-  <div class="box">
-    <h2>Đăng Nhập Vào Hệ Thống</h2>
+  <div class="card shadow-lg auth-card">
+    <div class="card-body p-4 p-sm-5">
+      <div class="text-center mb-4">
+        <div class="text-primary mb-2">
+          <i class="fas fa-layer-group fa-2x"></i>
+        </div>
+        <h4 class="font-weight-bold text-gray-900 mb-1">Đăng Nhập</h4>
+        <p class="small text-muted mb-0">Đăng nhập vào hệ thống SpringProject</p>
+      </div>
 
-    <c:if test="${not empty success}">
-      <div class="msg-success"><c:out value="${success}"/></div>
-    </c:if>
-    <c:if test="${not empty alert}">
-      <div class="msg-alert">
-        <c:out value="${alert}"/>
-        <c:if test="${needVerify}">
-          <div style="margin-top: 6px;">
-            <a href="${pageContext.request.contextPath}/verify-otp">Xác thực OTP ngay</a>
+      <c:if test="${not empty success}">
+        <div class="alert alert-success small py-2"><c:out value="${success}"/></div>
+      </c:if>
+      <c:if test="${not empty alert}">
+        <div class="alert alert-danger small py-2">
+          <c:out value="${alert}"/>
+          <c:if test="${needVerify}">
+            <div class="mt-1">
+              <a class="font-weight-bold text-danger" href="${pageContext.request.contextPath}/verify-otp">Xác thực OTP ngay &rarr;</a>
+            </div>
+          </c:if>
+        </div>
+      </c:if>
+
+      <form action="${pageContext.request.contextPath}/login" method="post">
+        <div class="form-group">
+          <label class="small font-weight-bold text-gray-700" for="loginUsername">Tài khoản</label>
+          <div class="input-group">
+            <div class="input-group-prepend">
+              <span class="input-group-text bg-white"><i class="fas fa-user text-gray-400"></i></span>
+            </div>
+            <input type="text" class="form-control" id="loginUsername" name="username"
+                   placeholder="Nhập tài khoản" value="<c:out value='${username}'/>" required autofocus>
           </div>
-        </c:if>
-      </div>
-    </c:if>
+        </div>
 
-    <form action="${pageContext.request.contextPath}/login" method="post">
-      <input type="text" name="username" placeholder="Tài khoản" value="<c:out value='${username}'/>" required>
-      <input type="password" name="password" placeholder="Mật khẩu" required>
-      <div class="remember">
-        <label class="mb-0"><input type="checkbox" name="remember"> Nhớ tôi</label>
-        <a href="${pageContext.request.contextPath}/">Trang chủ</a>
-      </div>
-      <button type="submit">Đăng nhập</button>
-    </form>
+        <div class="form-group">
+          <label class="small font-weight-bold text-gray-700" for="loginPassword">Mật khẩu</label>
+          <div class="input-group">
+            <div class="input-group-prepend">
+              <span class="input-group-text bg-white"><i class="fas fa-lock text-gray-400"></i></span>
+            </div>
+            <input type="password" class="form-control" id="loginPassword" name="password"
+                   placeholder="Nhập mật khẩu" required>
+            <div class="input-group-append">
+              <button class="btn btn-outline-secondary toggle-password" type="button" data-target="#loginPassword" title="Hiện/ẩn mật khẩu">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
 
-    <p style="text-align: center; font-size: 14px;">
-      Chưa có tài khoản?
-      <a href="${pageContext.request.contextPath}/register">Đăng ký</a>
-    </p>
+        <div class="d-flex justify-content-between align-items-center mb-3 small">
+          <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" id="rememberMe" name="remember">
+            <label class="custom-control-label text-gray-700 cursor-pointer" for="rememberMe">Nhớ tôi</label>
+          </div>
+          <a href="${pageContext.request.contextPath}/">Về trang chủ</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block font-weight-bold">
+          <i class="fas fa-sign-in-alt mr-1"></i> Đăng nhập
+        </button>
+      </form>
+
+      <hr class="my-4">
+      <div class="text-center small">
+        Chưa có tài khoản?
+        <a class="font-weight-bold" href="${pageContext.request.contextPath}/register">Đăng ký ngay</a>
+      </div>
+    </div>
   </div>
 </body>
 </html>

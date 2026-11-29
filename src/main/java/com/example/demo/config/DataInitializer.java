@@ -28,19 +28,16 @@ public class DataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        if (!userRepository.existsByUserName("admin")) {
-            User admin = new User(
-                    "admin@gmail.com",
-                    "admin",
-                    "Quản trị viên",
-                    PasswordUtil.hashPassword("123"),
-                    "avata.png",
-                    Constant.ROLE_ADMIN,
-                    "0987654321",
-                    new Date(System.currentTimeMillis()));
-            admin.setStatus(1);
-            userRepository.save(admin);
-        }
+        seedUserIfMissing("admin@gmail.com", "admin", "Quản trị viên", "123",
+                "avata.png", Constant.ROLE_ADMIN, "0987654321", 1);
+        seedUserIfMissing("manager1@gmail.com", "manager1", "Nguyễn Văn Quản Lý", "123456",
+                null, Constant.ROLE_MANAGER, "0901111111", 1);
+        seedUserIfMissing("user1@gmail.com", "user1", "Trần Thị An", "123456",
+                null, Constant.ROLE_USER, "0902222222", 1);
+        seedUserIfMissing("user2@gmail.com", "user2", "Lê Minh Bình", "123456",
+                null, Constant.ROLE_USER, "0903333333", 1);
+        seedUserIfMissing("user3@gmail.com", "user3", "Phạm Thu Cúc", "123456",
+                null, Constant.ROLE_USER, "0904444444", 0);
 
         if (categoryRepository.count() == 0) {
             List<Category> defaults = List.of(
@@ -54,6 +51,23 @@ public class DataInitializer implements CommandLineRunner {
                     new Category(null, "Bàn phím cơ", "https://placehold.co/200x120/2e59d9/ffffff?text=Ban+Phim", 1),
                     new Category(null, "Chuột không dây", "https://placehold.co/200x120/17a673/ffffff?text=Chuot", 0));
             categoryRepository.saveAll(defaults);
+        }
+    }
+
+    private void seedUserIfMissing(String email, String username, String fullName, String rawPassword,
+                                   String avatar, int roleid, String phone, int status) {
+        if (!userRepository.existsByUserName(username) && !userRepository.existsByEmail(email)) {
+            User user = new User(
+                    email,
+                    username,
+                    fullName,
+                    PasswordUtil.hashPassword(rawPassword),
+                    avatar,
+                    roleid,
+                    phone,
+                    new Date(System.currentTimeMillis()));
+            user.setStatus(status);
+            userRepository.save(user);
         }
     }
 }

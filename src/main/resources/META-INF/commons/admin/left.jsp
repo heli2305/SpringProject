@@ -3,6 +3,7 @@
 <c:set var="currentUri" value="${not empty requestScope['jakarta.servlet.forward.request_uri'] ? requestScope['jakarta.servlet.forward.request_uri'] : pageContext.request.requestURI}"/>
 <c:set var="isDashboard" value="${fn:contains(currentUri, '/admin/home')}"/>
 <c:set var="isCategory" value="${fn:contains(currentUri, '/admin/categories')}"/>
+<c:set var="isUser" value="${fn:contains(currentUri, '/admin/users')}"/>
 
 <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
   <a class="sidebar-brand d-flex align-items-center justify-content-center" href="<c:url value='/admin/home'/>">
@@ -23,20 +24,20 @@
 
   <hr class="sidebar-divider">
 
-  <div class="sidebar-heading">Quản lý nội dung</div>
+  <div class="sidebar-heading">Quản lý hệ thống</div>
 
   <li class="nav-item ${isCategory ? 'active' : ''}">
-    <a class="nav-link ${isCategory ? '' : 'collapsed'}" href="#" data-toggle="collapse" data-target="#collapseCategory"
-       aria-expanded="${isCategory ? 'true' : 'false'}" aria-controls="collapseCategory">
+    <a class="nav-link" href="<c:url value='/admin/categories/searchpaginated'/>">
       <i class="fas fa-fw fa-folder"></i>
       <span>Quản lý Danh mục</span>
     </a>
-    <div id="collapseCategory" class="collapse ${isCategory ? 'show' : ''}" data-parent="#accordionSidebar">
-      <div class="bg-white py-2 collapse-inner rounded">
-        <a class="collapse-item" href="<c:url value='/admin/categories/searchpaginated'/>">Danh sách &amp; Tìm kiếm</a>
-        <a class="collapse-item" href="<c:url value='/admin/categories/add'/>">Thêm danh mục mới</a>
-      </div>
-    </div>
+  </li>
+
+  <li class="nav-item ${isUser ? 'active' : ''}">
+    <a class="nav-link" href="<c:url value='/admin/users/searchpaginated'/>">
+      <i class="fas fa-fw fa-users"></i>
+      <span>Quản lý Người dùng</span>
+    </a>
   </li>
 
   <hr class="sidebar-divider">

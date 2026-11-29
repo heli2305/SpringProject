@@ -12,8 +12,21 @@
         <span class="mr-2 d-none d-lg-inline text-gray-600 small">
           Xin chào, <strong><c:out value="${not empty sessionScope.account.fullName ? sessionScope.account.fullName : 'Admin'}"/></strong>
         </span>
+        <c:set var="adminAvatarUrl" value="${pageContext.request.contextPath}/static/templates/sb-admin-2/img/undraw_profile.svg"/>
+        <c:if test="${not empty sessionScope.account.avatar and sessionScope.account.avatar ne 'avata.png' and sessionScope.account.avatar ne 'avatar.png'}">
+          <c:choose>
+            <c:when test="${fn:startsWith(sessionScope.account.avatar, 'http://') or fn:startsWith(sessionScope.account.avatar, 'https://')}">
+              <c:set var="adminAvatarUrl" value="${sessionScope.account.avatar}"/>
+            </c:when>
+            <c:otherwise>
+              <c:url value="/image" var="adminAvatarUrl">
+                <c:param name="fname" value="${sessionScope.account.avatar}"/>
+              </c:url>
+            </c:otherwise>
+          </c:choose>
+        </c:if>
         <img class="img-profile rounded-circle"
-             src="${pageContext.request.contextPath}/static/templates/sb-admin-2/img/undraw_profile.svg"
+             src="${adminAvatarUrl}"
              style="object-fit: cover;"
              alt="Avatar">
       </a>

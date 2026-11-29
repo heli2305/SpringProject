@@ -33,6 +33,34 @@ BEGIN
 END
 GO
 
+IF NOT EXISTS (SELECT 1 FROM dbo.users WHERE username = 'manager1')
+BEGIN
+    INSERT INTO dbo.users (email, username, fullname, password, avatar, roleid, phone, createddate, status)
+    VALUES ('manager1@gmail.com', 'manager1', N'Nguyễn Văn Quản Lý', '$2a$10$7obh3bejiXzussxa.8ud2O5SAh.qf4oa1U/DXb49QAJS9XIG3pGq2', NULL, 2, '0901111111', GETDATE(), 1);
+END
+GO
+
+IF NOT EXISTS (SELECT 1 FROM dbo.users WHERE username = 'user1')
+BEGIN
+    INSERT INTO dbo.users (email, username, fullname, password, avatar, roleid, phone, createddate, status)
+    VALUES ('user1@gmail.com', 'user1', N'Trần Thị An', '$2a$10$7obh3bejiXzussxa.8ud2O5SAh.qf4oa1U/DXb49QAJS9XIG3pGq2', NULL, 5, '0902222222', GETDATE(), 1);
+END
+GO
+
+IF NOT EXISTS (SELECT 1 FROM dbo.users WHERE username = 'user2')
+BEGIN
+    INSERT INTO dbo.users (email, username, fullname, password, avatar, roleid, phone, createddate, status)
+    VALUES ('user2@gmail.com', 'user2', N'Lê Minh Bình', '$2a$10$7obh3bejiXzussxa.8ud2O5SAh.qf4oa1U/DXb49QAJS9XIG3pGq2', NULL, 5, '0903333333', GETDATE(), 1);
+END
+GO
+
+IF NOT EXISTS (SELECT 1 FROM dbo.users WHERE username = 'user3')
+BEGIN
+    INSERT INTO dbo.users (email, username, fullname, password, avatar, roleid, phone, createddate, status)
+    VALUES ('user3@gmail.com', 'user3', N'Phạm Thu Cúc', '$2a$10$7obh3bejiXzussxa.8ud2O5SAh.qf4oa1U/DXb49QAJS9XIG3pGq2', NULL, 5, '0904444444', GETDATE(), 0);
+END
+GO
+
 IF OBJECT_ID('dbo.categories', 'U') IS NULL
 BEGIN
     CREATE TABLE dbo.categories (

@@ -10,17 +10,29 @@
 
   <link href="${pageContext.request.contextPath}/static/templates/sb-admin-2/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
   <link href="${pageContext.request.contextPath}/static/templates/sb-admin-2/css/sb-admin-2.min.css" rel="stylesheet">
+  <link href="${pageContext.request.contextPath}/static/css/custom.css" rel="stylesheet">
 
   <sitemesh:write property="head"/>
-  <style>
-    .box h2 { font-size: 22px; margin-bottom: 16px; }
-    .box p { margin-top: 14px; margin-bottom: 0; }
-  </style>
 </head>
-<body class="bg-light">
-  <sitemesh:write property="body"/>
+<body>
+  <div class="auth-wrapper">
+    <sitemesh:write property="body"/>
+  </div>
 
   <script src="${pageContext.request.contextPath}/static/templates/sb-admin-2/vendor/jquery/jquery.min.js"></script>
   <script src="${pageContext.request.contextPath}/static/templates/sb-admin-2/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script>
+    $(document).on('click', '.toggle-password', function () {
+      var target = $($(this).data('target'));
+      var icon = $(this).find('i');
+      if (target.attr('type') === 'password') {
+        target.attr('type', 'text');
+        icon.removeClass('fa-eye').addClass('fa-eye-slash');
+      } else {
+        target.attr('type', 'password');
+        icon.removeClass('fa-eye-slash').addClass('fa-eye');
+      }
+    });
+  </script>
 </body>
 </html>

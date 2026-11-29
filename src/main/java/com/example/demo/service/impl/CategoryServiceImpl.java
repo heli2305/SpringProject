@@ -32,7 +32,7 @@ public class CategoryServiceImpl implements ICategoryService {
 
     @Override
     public Page<Category> findByNameContaining(String keyword, Pageable pageable) {
-        return categoryRepository.findByNameContaining(keyword, pageable);
+        return categoryRepository.findByNameContainingIgnoreCase(keyword, pageable);
     }
 
     @Override
